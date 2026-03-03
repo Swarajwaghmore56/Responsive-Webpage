@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Hired Fast | Career Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            height: 70px; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; box-sizing: border-box; 
+            background-color: rgba(255, 255, 255, 0.95); 
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo img { height: 45px; transition: transform 0.3s; }
+        .logo img:hover { transform: scale(1.1); }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: #333; 
+            margin-left: 25px; 
+            font-weight: 500; 
+            transition: 0.3s; 
+            position: relative;
+            padding-bottom: 5px;
+        }
+        /* Navbar Hover Effect */
+        .nav-links a:hover { color: #007bff; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: 0; left: 0; background-color: #007bff;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- Common Styles --- */
+        .section-container { max-width: 1200px; margin: 100px auto; text-align: center; padding: 0 20px; }
+        .section-title { font-size: 48px; margin-bottom: 50px; text-shadow: 2px 4px 10px rgba(0,0,0,0.4); }
+
+        /* --- Hero Section --- */
+        .hero-section { height: 90vh; display: flex; justify-content: center; align-items: center; }
+        .hero-container {
+            background-color: rgba(255, 255, 255, 0.1); padding: 50px 80px;
+            border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.4s ease, border-color 0.4s;
+            text-align: center;
+        }
+        .hero-container:hover { transform: scale(1.02); border-color: #007bff; }
+
+        /* --- About Us (Feature) Section --- */
+        .feature-section {
+            display: flex; max-width: 1100px; margin: 80px auto;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(5px);
+            border-radius: 20px; overflow: hidden; color: #333;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .feature-section:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .feature-image { flex: 1; overflow: hidden; }
+        .feature-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .feature-section:hover .feature-image img { transform: scale(1.1); }
+        .feature-text { flex: 1; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* --- Grid & Custom Boxes --- */
+        .grid-container, .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .custom-box {
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .custom-box h3 { font-size: 24px; color: #fff; margin-bottom: 15px; transition: color 0.3s; }
+        .custom-box p { color: rgba(255,255,255,0.8); line-height: 1.6; transition: color 0.3s; }
+
+        /* Box Hover Effects */
+        .custom-box:hover {
+            background: #ffffff;
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .custom-box:hover h3 { color: #007bff; }
+        .custom-box:hover p { color: #333; }
+
+        .bottom-row { display: flex; justify-content: center; margin-top: 40px; }
+        .bottom-row .custom-box { width: 100%; max-width: 100%; }
+
+        /* --- Contact Form Section --- */
+        .contact-form {
+            max-width: 700px; margin: 0 auto; background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px); padding: 50px; border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2); text-align: left;
+            transition: border-color 0.4s;
+        }
+        .contact-form:hover { border-color: #007bff; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 15px; border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1);
+            color: white; font-size: 16px; box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { background: rgba(255, 255, 255, 0.2); border-color: #007bff; }
+        
+        .submit-btn {
+            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            background: #007bff; color: white; font-size: 18px; font-weight: bold;
+            cursor: pointer; transition: 0.4s;
+        }
+        .submit-btn:hover { background: #0056b3; transform: scale(1.02); box-shadow: 0 5px 15px rgba(0,123,255,0.4); }
+
+        /* --- Footer --- */
+        .main-footer { background: rgba(0, 0, 0, 0.9); padding: 60px 20px; text-align: center; margin-top: 100px; }
+        .social-icons { margin-bottom: 30px; display: flex; justify-content: center; gap: 20px; }
+        .social-icons a {
+            width: 50px; height: 50px; background: rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: white; text-decoration: none; font-size: 20px;
+            transition: all 0.4s ease; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-icons a.inst:hover { background: #E1306C; transform: translateY(-5px) rotate(360deg); }
+        .social-icons a.fb:hover { background: #1877F2; transform: translateY(-5px) rotate(360deg); }
+        .social-icons a.tw:hover { background: #000; transform: translateY(-5px) rotate(360deg); }
+        .social-icons a.wa:hover { background: #25D366; transform: translateY(-5px) rotate(360deg); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-container, .top-row { grid-template-columns: 1fr; }
+            .feature-section { flex-direction: column; }
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; } /* Mobile menu can be added later */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMknc2FJLPpXRvjMhMyfqLyArDxOFdi1ON7Q&s" alt="Logo"></div>
+        <div class="nav-links">
+            <a href="#about">About us</a>
+            <a href="#services">What we do</a>
+            <a href="#why-us">Why us</a>
+            <a href="#contact">Contact us</a>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-container">
+            <h1 style="font-size: 60px; margin: 0;">GET HIRED FAST</h1>
+            <p style="font-size: 20px; letter-spacing: 1px;">REGISTER WITH US AND PAVE YOUR WAY TO A GREAT CAREER AHEAD</p>
+        </div>
+    </div>
+
+    <div id="about" class="feature-section">
+        <div class="feature-image"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="Feature"></div>
+        <div class="feature-text">
+            <h2>About Us</h2>
+            <p>Finding a job shouldn’t be a full-time job. Our platform is designed to bridge the gap between talented professionals and top-tier employers. With a mission to "Get Hired Fast," we provide a seamless registration process that paves the way for a successful career. Whether you are a fresh graduate or an experienced professional, we are here to ensure your journey is smooth, fast, and rewarding.</p>
+        </div>
+    </div>
+
+    <div id="services" class="section-container">
+        <h1 class="section-title">What we do</h1>
+        <div class="grid-container">
+            <div class="custom-box">
+                <h3>We understand your requirement</h3>
+                <p>We act as the ultimate bridge between ambitious job seekers and top-tier employers. We analyze your unique skill set and align it with companies where you can thrive.</p>
+            </div>
+            <div class="custom-box">
+                <h3>Long-term relationships</h3>
+                <p>Our "Get Hired Fast" approach eliminates bottlenecks. By leveraging advanced technology, we get your profile directly in front of decision-makers.</p>
+            </div>
+            <div class="custom-box">
+                <h3>Extensive Database</h3>
+                <p>We help you build a career by identifying roles that offer significant growth potential and stability, ensuring your long-term success.</p>
+            </div>
+            <div class="custom-box">
+                <h3>Expert Assistance</h3>
+                <p>From profile optimization to interview preparation, we equip you with the tools and confidence needed to land the offer you deserve.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="why-us" class="section-container">
+        <h1 class="section-title">Why opt for us?</h1>
+        <div class="top-row">
+            <div class="custom-box">
+                <h3>Right Candidate for Right Role</h3>
+                <p>We don't just fill seats; we find the perfect fit. Our precision-driven approach ensures that your skills align perfectly with the job demands.</p>
+            </div>
+            <div class="custom-box">
+                <h3>Right Opportunity for Right People</h3>
+                <p>We bring elite job openings to the most deserving talent, connecting high-potential individuals with growth-oriented companies.</p>
+            </div>
+        </div>
+        <div class="bottom-row">
+            <div class="custom-box">
+                <h3>Right People for Right Role</h3>
+                <p>Success starts with the right people in the right places. We specialize in placing top-tier talent where they can deliver maximum impact.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="section-container">
+        <h1 class="section-title">Connect with us</h1>
+        <div class="contact-form">
+            <form action="#">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Write your message here..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="social-icons">
+            <a href="#" class="inst"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="wa"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="copyright">
+            <p>© 2026  Swaraj. All Rights Reserved.</p>
+            <p>Made ❤️ by Swaraj .S.Waghmore</p>
+        </div>
+    </footer>
+
+</body>
+</html>
